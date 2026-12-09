@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "segmentcheck"
+version = "1.0.0"
+description = "'The OT network is segmented' is a claim; SegmentCheck turns it into evidence. Name the zones that should be out of reach from this segment, and it shows — per zone, per port — what gets through, what the hosts refuse and what the firewall drops, together with the source address of the test."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "segmentation", "firewall", "acl", "pci-dss", "zones", "egress", "network-security"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/SegmentCheck"
+Issues = "https://github.com/BegdeBekir/SegmentCheck/issues"
+
+[project.scripts]
+segmentcheck = "segmentcheck.cli:main"
+
+[tool.setuptools]
+packages = ["segmentcheck"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
