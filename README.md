@@ -4,6 +4,10 @@
 
 **"The OT network is segmented" is a claim; SegmentCheck turns it into evidence. Name the zones that should be out of reach from this segment, and it shows — per zone, per port — what gets through, what the hosts refuse and what the firewall drops, together with the source address of the test.**
 
+![SegmentCheck — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 Two-sided tests: run `segmentcheck --listen 22,445,3389 --listen-time 900 -o far.json` on a host in the target
 segment while the normal run goes from the other side; the listener records which source addresses got through on
 which port. `--merge a.json b.json far.json` turns runs from several vantage points into one source x zone matrix.
